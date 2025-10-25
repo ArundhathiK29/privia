@@ -1,0 +1,154 @@
+# PriviaCam Configuration File
+# Intelligent Face Privacy System
+
+# Detection Settings
+detection:
+  # Primary detector (MediaPipe is faster)
+  primary_detector: "mediapipe"  # mediapipe, opencv_dnn
+  fallback_detector: "opencv_dnn"
+  
+  # Detection confidence thresholds
+  confidence_threshold: 0.5
+  min_face_size: 50  # pixels
+  
+  # Performance settings
+  detection_interval: 3  # Process every Nth frame for speed
+  max_faces: 10  # Maximum faces to detect per frame
+
+# Recognition Settings
+recognition:
+  # Face matching threshold (cosine similarity)
+  similarity_threshold: 0.55
+  
+  # Embedding model settings
+  embedding_model: "face_recognition"  # face_recognition, insightface
+  embedding_size: 128
+  
+  # Recognition confidence
+  recognition_confidence: 0.6
+
+# Blur Settings
+blur:
+  # Available blur types
+  types: ["gaussian", "pixelate", "mosaic"]
+  default_type: "gaussian"
+  
+  # Blur intensity (1-10)
+  default_intensity: 5
+  min_intensity: 1
+  max_intensity: 10
+  
+  # Blur parameters
+  gaussian_kernel_size: 21
+  pixelate_block_size: 20
+  mosaic_block_size: 15
+
+# Performance Settings
+performance:
+  # Video processing
+  target_fps: 30
+  input_resolution: [640, 360]  # For detection
+  output_resolution: [1280, 720]  # For display
+  
+  # GPU acceleration
+  use_gpu: true
+  gpu_device: 0
+  
+  # Threading
+  max_workers: 4
+  async_processing: true
+
+# Database Settings
+database:
+  # SQLite database path
+  db_path: "data/registry.db"
+  
+  # Encryption settings
+  encryption_key_path: "data/keys/encryption.key"
+  key_derivation_iterations: 100000
+  
+  # Database maintenance
+  max_users: 1000
+  cleanup_interval: 86400  # seconds (24 hours)
+
+# Security Settings
+security:
+  # Data retention
+  max_storage_days: 365
+  
+  # Privacy settings
+  log_anonymization_stats: true
+  store_face_images: false  # Only store embeddings
+  
+  # Access control
+  require_consent: true
+  consent_timeout: 30  # seconds
+
+# UI Settings
+ui:
+  # Streamlit settings
+  streamlit_port: 8501
+  streamlit_host: "localhost"
+  
+  # Display settings
+  show_fps: true
+  show_face_count: true
+  show_confidence: true
+  
+  # Control settings
+  keyboard_controls: true
+  mouse_controls: true
+
+# Logging Settings
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  log_file: "logs/privia_cam.log"
+  max_log_size: 10485760  # 10MB
+  backup_count: 5
+  
+  # Log categories
+  log_detection: true
+  log_recognition: true
+  log_performance: true
+  log_security: true
+
+# Model Paths
+models:
+  # MediaPipe model
+  mediapipe_model: "models/face_detection_short_range.tflite"
+  
+  # OpenCV DNN models
+  opencv_prototxt: "models/opencv_face_detector.pbtxt"
+  opencv_weights: "models/opencv_face_detector_uint8.pb"
+  
+  # InsightFace model (if used)
+  insightface_model: "models/buffalo_l.onnx"
+
+# Camera Settings
+camera:
+  # Default camera settings
+  device_id: 0
+  width: 1280
+  height: 720
+  fps: 30
+  
+  # Camera calibration
+  auto_exposure: true
+  auto_white_balance: true
+  
+  # Fallback settings
+  fallback_resolution: [640, 480]
+  fallback_fps: 15
+
+# Development Settings
+development:
+  # Debug mode
+  debug_mode: false
+  
+  # Test settings
+  test_mode: false
+  mock_camera: false
+  
+  # Performance profiling
+  profile_performance: false
+  save_debug_frames: false
